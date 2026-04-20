@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plazza Hotel | Food Gallery</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="js/main.js" defer></script>
+    
+    <style>
+        /* Background color - White and Dark Black theme */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #1a1a1a 100%) !important;
+            color: #000000 !important;
+        }
+        
+        /* Italic text for all content */
+        body, p, h1, h2, h3, h4, a, span, li, .card-info p, .card-info h3,
+        .special-note p, .click-hint, .filter-btn, .footer p, .footer h4, 
+        .footer a, .footer-logo, .hours-list li, .page-hero-badge,
+        .page-hero-text h1, .page-hero-text p {
+            font-style: italic !important;
+        }
+        
+        /* Header background */
+        .header {
+            background: #000000 !important;
+            color: #ffffff !important;
+        }
+        
+        .logo {
+            color: #ffffff !important;
+        }
+        
+        .logo span {
+            color: #ff6b35 !important;
+        }
+        
+        .nav-links li a {
+            color: #ffffff !important;
+        }
+        
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #ff6b35 !important;
+        }
+        
+        /* Hero Section */
+        .page-hero {
+            background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') !important;
+            background-size: cover;
+            background-position: center;
+            min-height: 450px !important;
+        }
+        
+        .page-hero-overlay {
+            background: rgba(0, 0, 0, 0.6) !important;
+        }
+        
+        .page-hero-badge {
+            background: #ff6b35 !important;
+            color: #ffffff !important;
+        }
+        
+        .page-hero-text h1 {
+            color: #ffffff !important;
+        }
+        
+        .page-hero-text p {
+            color: #f0f0f0 !important;
+        }
+        
+        /* Filter Buttons */
+        .filter-btn {
+            background: #ffffff !important;
+            border: 2px solid #000000 !important;
+            color: #000000 !important;
+            padding: 12px 24px !important;
+            border-radius: 30px !important;
+            font-weight: 500 !important;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: #000000 !important;
+            color: #ffffff !important;
+            border-color: #ff6b35 !important;
+        }
+        
+        /* Gallery Grid - New Structure */
+        .gallery-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 2rem !important;
+            margin: 2rem 0 !important;
+        }
+        
+        /* Gallery Cards - Larger */
+        .gallery-card {
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1) !important;
+            transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+        }
+        
+        .gallery-card:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2) !important;
+        }
+        
+        /* Increased picture sizes */
+        .gallery-image-wrapper img {
+            width: 100% !important;
+            height: 280px !important;
+            object-fit: cover !important;
+        }
+        
+        .gallery-overlay {
+            background: rgba(0, 0, 0, 0.85) !important;
+            color: #ffffff !important;
+        }
+        
+        .gallery-overlay i {
+            color: #ff6b35 !important;
+        }
+        
+        .card-info {
+            padding: 1.2rem !important;
+            text-align: center !important;
+        }
+        
+        .card-info h3 {
+            color: #000000 !important;
+            margin-bottom: 0.5rem !important;
+        }
+        
+        .card-info p {
+            color: #4a4a4a !important;
+            font-size: 0.9rem !important;
+        }
+        
+        .item-price {
+            color: #ff6b35 !important;
+            font-weight: bold !important;
+            font-size: 1.2rem !important;
+            margin-top: 0.5rem !important;
+        }
+        
+        .item-icon {
+            background: #f0f0f0 !important;
+            color: #ff6b35 !important;
+            width: 50px !important;
+            height: 50px !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            margin-bottom: 0.8rem !important;
+        }
+        
+        /* Click Hint */
+        .click-hint {
+            background: #000000 !important;
+            color: #ffffff !important;
+            border-radius: 50px !important;
+            padding: 12px 25px !important;
+            display: inline-block !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .click-hint i {
+            color: #ff6b35 !important;
+        }
+        
+        /* Filter Buttons Container */
+        .filter-buttons {
+            display: flex !important;
+            justify-content: center !important;
+            gap: 1rem !important;
+            flex-wrap: wrap !important;
+            margin: 2rem 0 !important;
+        }
+        
+        /* Special Note */
+        .special-note {
+            background: #f5f5f5 !important;
+            border-left: 4px solid #ff6b35 !important;
+            color: #000000 !important;
+            padding: 1.5rem !important;
+            border-radius: 12px !important;
+            margin-top: 2rem !important;
+        }
+        
+        .special-note i {
+            color: #ff6b35 !important;
+        }
+        
+        /* Footer Grid - 4 columns */
+        .footer-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 2rem !important;
+            padding: 2rem 0 !important;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #000000 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer a {
+            color: #ffffff !important;
+        }
+        
+        .footer a:hover {
+            color: #ff6b35 !important;
+        }
+        
+        .footer-logo {
+            color: #ffffff !important;
+        }
+        
+        .footer-logo span {
+            color: #ff6b35 !important;
+        }
+        
+        .footer-social a {
+            background: #333333 !important;
+            color: #ffffff !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        
+        .footer-social a:hover {
+            background: #ff6b35 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer-bottom {
+            border-top-color: #333333 !important;
+            text-align: center !important;
+            padding-top: 1.5rem !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .gallery-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                text-align: center !important;
+            }
+            
+            .filter-buttons {
+                gap: 0.5rem !important;
+            }
+            
+            .filter-btn {
+                padding: 8px 16px !important;
+                font-size: 0.8rem !important;
+            }
+            
+            .gallery-image-wrapper img {
+                height: 220px !important;
+            }
+        }
+        
+        /* Animation for gallery cards */
+        .gallery-card {
+            animation: fadeInUp 0.5s ease forwards !important;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Container width increase */
+        .container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 30px !important;
+        }
+        
+        /* Section spacing */
+        .main-content {
+            padding: 2rem 0 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    Plazza <span>Hotel</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                    <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="gallery.html" class="active"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');">
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-content">
+            <div class="page-hero-text">
+                <div class="page-hero-badge">
+                    <i class="fas fa-images"></i> <i>Food Showcase</i>
+                </div>
+                <h1><i>Our Food Gallery</i></h1>
+                <p><i>Discover our mouthwatering dishes and refreshing beverages</i></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Filter -->
+    <section class="gallery-filter-section">
+        <div class="container">
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all"><i>Everything</i></button>
+                <button class="filter-btn" data-filter="fish"><i>Fish & Seafood</i></button>
+                <button class="filter-btn" data-filter="drink"><i>Beverages</i></button>
+                <button class="filter-btn" data-filter="juice"><i>Fresh Juices</i></button>
+                <button class="filter-btn" data-filter="starter"><i>Starters</i></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="click-hint">
+                <i class="fas fa-mouse-pointer"></i> <strong><i>Tap on any image</i></strong> <i>to order that item instantly!</i>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery Item 1 - Grilled Salmon -->
+                <div class="gallery-card" data-category="fish">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&h=450&fit=crop" alt="Grilled Salmon">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-fish"></i></div>
+                            <h3><i>Grilled Salmon</i></h3>
+                            <p><i>Premium Atlantic salmon with lemon butter sauce</i></p>
+                            <div class="item-price">$28.70</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 2 - Lobster Thermidor -->
+                <div class="gallery-card" data-category="fish">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19e?w=600&h=450&fit=crop" alt="Lobster Thermidor">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-lobster"></i></div>
+                            <h3><i>Lobster Thermidor</i></h3>
+                            <p><i>Fresh lobster baked in creamy mushroom sauce</i></p>
+                            <div class="item-price">$44.20</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 3 - Signature Mojito -->
+                <div class="gallery-card" data-category="drink">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1551735941-5c2d6af1a4c9?w=600&h=450&fit=crop" alt="Signature Mojito">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-wine-glass-alt"></i></div>
+                            <h3><i>Signature Mojito</i></h3>
+                            <p><i>Fresh mint, lime, rum, and soda water</i></p>
+                            <div class="item-price">$11.89</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 4 - Fresh Juices -->
+                <div class="gallery-card" data-category="juice">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=600&h=450&fit=crop" alt="Fresh Juices">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-apple-alt"></i></div>
+                            <h3><i>Fresh Juices</i></h3>
+                            <p><i>Tropical & Green blends, cold-pressed daily</i></p>
+                            <div class="item-price">$7.40+</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 5 - Seared Tuna -->
+                <div class="gallery-card" data-category="fish">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?w=600&h=450&fit=crop" alt="Seared Tuna">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-fish"></i></div>
+                            <h3><i>Seared Tuna</i></h3>
+                            <p><i>Yellowfin tuna with sesame crust</i></p>
+                            <div class="item-price">$28.90</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 6 - Bruschetta -->
+                <div class="gallery-card" data-category="starter">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600&h=450&fit=crop" alt="Bruschetta">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-bread-slice"></i></div>
+                            <h3><i>Bruschetta</i></h3>
+                            <p><i>Toasted bread with tomato and basil</i></p>
+                            <div class="item-price">$7.98</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 7 - Old Fashioned -->
+                <div class="gallery-card" data-category="drink">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=600&h=450&fit=crop" alt="Old Fashioned">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-whiskey-glass"></i></div>
+                            <h3><i>Old Fashioned</i></h3>
+                            <p><i>Bourbon, bitters, sugar, orange twist</i></p>
+                            <div class="item-price">$13.98</div>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Gallery Item 8 - Garlic Shrimp -->
+                <div class="gallery-card" data-category="starter">
+                    <a href="order.html" class="gallery-link">
+                        <div class="gallery-image-wrapper">
+                            <img src="https://images.unsplash.com/photo-1625943553852-781c6dd46f0a?w=600&h=450&fit=crop" alt="Garlic Shrimp">
+                            <div class="gallery-overlay">
+                                <i class="fas fa-shopping-cart"></i>
+                                <span><i>Order Now</i></span>
+                            </div>
+                        </div>
+                        <div class="card-info">
+                            <div class="item-icon"><i class="fas fa-shrimp"></i></div>
+                            <h3><i>Garlic Shrimp</i></h3>
+                            <p><i>Sautéed shrimp in garlic butter sauce</i></p>
+                            <div class="item-price">$13.98</div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="special-note">
+                <p><i class="fas fa-info-circle"></i> <strong><i>Tip:</i></strong> <i>Click any image above to be redirected to our Order page!</i></p>
+                <p><i class="fas fa-camera"></i> <i>All images are for illustration purposes. Ask our team about today's specials.</i></p>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-hotel"></i> Plazza <span>Hotel</span>
+                    </div>
+                    <p><i>Premium dining and outstanding hospitality in the center of the city.</i></p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Quick Links</i></h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <i>Home</i></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <i>About Us</i></a></li>
+                        <li><a href="menu.html"><i class="fas fa-chevron-right"></i> <i>Menu</i></a></li>
+                        <li><a href="order.html"><i class="fas fa-chevron-right"></i> <i>Order Online</i></a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> <i>Gallery</i></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <i>Contact Us</i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Contact Info</i></h4>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <i>456 Grand Avenue, Metropolitan City</i></li>
+                        <li><i class="fas fa-phone"></i> <i>+250 7802868580</i></li>
+                        <li><i class="fas fa-envelope"></i> <i>hello@plazzahotel.com</i></li>
+                        <li><i class="fas fa-clock"></i> <i>Daily: 7:00 AM - 12:00 AM</i></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Opening Hours</i></h4>
+                    <ul class="hours-list">
+                        <li><i class="fas fa-sun"></i> <i>Morning: 7:00 - 11:00</i></li>
+                        <li><i class="fas fa-cloud-sun"></i> <i>Afternoon: 12:00 - 15:00</i></li>
+                        <li><i class="fas fa-moon"></i> <i>Evening: 18:00 - 23:00</i></li>
+                        <li><i class="fas fa-glass-cheers"></i> <i>Bar: 16:00 - 00:00</i></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><i>&copy; 2025 Plazza Hotel. All rights reserved. | Fine Dining & Luxury Stay</i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Gallery Filter JavaScript -->
+    <script>
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const galleryItems = document.querySelectorAll('.gallery-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const filter = btn.getAttribute('data-filter');
+                
+                galleryItems.forEach(item => {
+                    if (filter === 'all' || item.getAttribute('data-category') === filter) {
+                        item.style.display = 'block';
+                    } else {
+                        item.style.display = 'none';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

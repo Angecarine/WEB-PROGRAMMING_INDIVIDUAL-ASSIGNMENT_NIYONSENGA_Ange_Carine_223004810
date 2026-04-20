@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Web site</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: "Times New Roman", serif;
+            background-color: #ddd;
+        }
+
+        /* Top bar */
+        .topbar {
+            background-color: #1e2fd1;
+            height: 30px;
+            padding: 5px;
+        }
+
+        .topbar input {
+            width: 150px;
+            height: 18px;
+        }
+
+        .topbar button {
+            height: 22px;
+        }
+
+        /* Layout */
+        .main {
+            display: flex;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 200px;
+            background-color: #f2f04a;
+            padding-top: 10px;
+            height: 500px;
+        }
+
+        .sidebar ul {
+            margin-left: 20px;
+        }
+
+        .sidebar li {
+            margin: 5px 0;
+        }
+
+        .sidebar a {
+            color: blue;
+            text-decoration: underline;
+        }
+
+        /* Content */
+        .content {
+            flex: 1;
+            background-color: #eee;
+            padding: 20px;
+        }
+
+        .content h2 {
+            text-align: center;
+        }
+
+        /* IMAGE LEFT */
+        .content img {
+            width: 260px;
+            display: block;
+            margin-left: 0;   /* pushes image to left */
+            margin-bottom: 15px;
+        }
+
+        /* TEXT (UNCHANGED POSITION) */
+        .text {
+            font-size: 14px;
+            text-align: justify;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- Top bar -->
+    <div class="topbar">
+        <input type="text">
+        <button>Search...</button>
+    </div>
+
+    <!-- Layout -->
+    <div class="main">
+
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <ul>
+                <li><a href="#">Home</a></li>
+                <li><a href="#">About us</a></li>
+                <li><a href="#">Contact us</a></li>
+                <li><a href="#">Doc</a></li>
+            </ul>
+        </div>
+
+        <!-- Content -->
+        <div class="content">
+            <h2>My Web site</h2>
+
+            <!-- IMAGE -->
+            <img src="image.png" alt="My Image">
+
+            <!-- TEXT (same as before) -->
+            <div class="text">
+                As the software industry moves into the second decade of the 21st century,
+                software quality is increasingly becoming essential to all businesses and
+                knowledge of software testing is becoming necessary for all software engineers.
+                The course focus on the theoretical concepts of Software Testing with high
+                emphasis on inclusion of the practical context which is equally needed to
+                prepare the learner for the demands of this field in the workplace.
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>

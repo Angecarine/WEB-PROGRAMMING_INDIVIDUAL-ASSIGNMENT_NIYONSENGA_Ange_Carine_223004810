@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plazza Hotel | Contact Us</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="js/main.js" defer></script>
+    
+    <style>
+        /* Background color change - White and Green theme */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #e8f5e9 100%) !important;
+        }
+        
+        .page-hero {
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') !important;
+            background-size: cover;
+            background-position: center;
+            min-height: 450px !important;
+        }
+        
+        /* Italic text for all content */
+        body, p, h1, h2, h3, h4, a, span, li, .contact-card p, .contact-card h3, 
+        .form-header h2, .form-header p, .form-group label, .map-header h3, .map-note,
+        .footer p, .footer h4, .footer a, .footer-logo, .hours-list li {
+            font-style: italic !important;
+        }
+        
+        .contact-card {
+            background: #ffffff !important;
+            border: 1px solid #4caf50 !important;
+            border-radius: 16px !important;
+            padding: 28px !important;
+            transition: transform 0.3s ease !important;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px) !important;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1) !important;
+        }
+        
+        .contact-card i {
+            color: #2e7d32 !important;
+            font-size: 36px !important;
+        }
+        
+        .contact-card h3 {
+            color: #1b5e20 !important;
+        }
+        
+        .contact-card p {
+            color: #000000 !important;
+        }
+        
+        .social-section h4 {
+            color: #1b5e20 !important;
+        }
+        
+        .social-links a {
+            background: #e8f5e9 !important;
+            color: #2e7d32 !important;
+            border-radius: 50% !important;
+            width: 45px !important;
+            height: 45px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .social-links a:hover {
+            background: #2e7d32 !important;
+            color: #ffffff !important;
+        }
+        
+        .form-header h2 {
+            color: #1b5e20 !important;
+        }
+        
+        .form-header p {
+            color: #000000 !important;
+        }
+        
+        .form-group label {
+            color: #1b5e20 !important;
+        }
+        
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            border: 2px solid #c8e6c9 !important;
+            border-radius: 12px !important;
+            padding: 14px !important;
+            font-style: italic !important;
+        }
+        
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2e7d32 !important;
+            outline: none !important;
+        }
+        
+        .btn-primary {
+            background: #2e7d32 !important;
+            border: none !important;
+            border-radius: 50px !important;
+            padding: 14px 32px !important;
+            font-style: italic !important;
+        }
+        
+        .btn-primary:hover {
+            background: #1b5e20 !important;
+        }
+        
+        .map-header h3 {
+            color: #1b5e20 !important;
+        }
+        
+        .map-note {
+            background: #e8f5e9 !important;
+            color: #000000 !important;
+            border-radius: 12px !important;
+            padding: 14px !important;
+        }
+        
+        .footer {
+            background: #1b5e20 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer a {
+            color: #ffffff !important;
+        }
+        
+        .footer a:hover {
+            color: #a5d6a7 !important;
+        }
+        
+        .footer-logo span {
+            color: #a5d6a7 !important;
+        }
+        
+        /* ========== NEW STRUCTURE CHANGES ========== */
+        
+        /* Container width increase */
+        .container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 30px !important;
+        }
+        
+        /* Contact Wrapper - Two column layout with larger gap */
+        .contact-wrapper {
+            display: flex !important;
+            gap: 4rem !important;
+            margin: 3rem 0 !important;
+        }
+        
+        /* Contact Info Column - Grid layout for cards */
+        .contact-info {
+            flex: 1 !important;
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 1.5rem !important;
+        }
+        
+        /* Contact Form Column */
+        .contact-form-container {
+            flex: 1 !important;
+            background: #ffffff !important;
+            border-radius: 24px !important;
+            padding: 2rem !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+        }
+        
+        /* Social Section - Full width */
+        .social-section {
+            grid-column: span 2 !important;
+            text-align: center !important;
+            margin-top: 0.5rem !important;
+        }
+        
+        .social-links {
+            display: flex !important;
+            justify-content: center !important;
+            gap: 1rem !important;
+            margin-top: 1rem !important;
+        }
+        
+        /* Map Section - Enhanced */
+        .map-section {
+            margin-top: 3rem !important;
+            padding: 2rem !important;
+            background: #ffffff !important;
+            border-radius: 24px !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important;
+        }
+        
+        .map-header {
+            text-align: center !important;
+            margin-bottom: 1.5rem !important;
+        }
+        
+        .map-header i {
+            font-size: 2rem !important;
+            color: #2e7d32 !important;
+        }
+        
+        .map-container iframe {
+            border-radius: 20px !important;
+            height: 400px !important;
+        }
+        
+        /* Footer Grid - 4 columns */
+        .footer-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 2rem !important;
+            padding: 2rem 0 !important;
+        }
+        
+        /* Form Header styling */
+        .form-header {
+            text-align: center !important;
+            margin-bottom: 2rem !important;
+        }
+        
+        .form-header i {
+            font-size: 2.5rem !important;
+            color: #2e7d32 !important;
+        }
+        
+        /* Hero text italic */
+        .page-hero-badge,
+        .page-hero-text h1,
+        .page-hero-text p {
+            font-style: italic !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .contact-wrapper {
+                flex-direction: column !important;
+            }
+            
+            .contact-info {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .contact-info {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .social-section {
+                grid-column: span 1 !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .map-container iframe {
+                height: 300px !important;
+            }
+        }
+        
+        /* Animation for contact cards */
+        .contact-card {
+            animation: fadeInUp 0.5s ease forwards !important;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Hover effects */
+        .contact-form-container:hover,
+        .map-section:hover {
+            transform: translateY(-5px) !important;
+            transition: transform 0.3s ease !important;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.12) !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    Plazza <span>Hotel</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                    <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="contact.html" class="active"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');">
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-content">
+            <div class="page-hero-text">
+                <div class="page-hero-badge">
+                    <i class="fas fa-envelope"></i> <i>Reach Out</i>
+                </div>
+                <h1><i>Contact Us</i></h1>
+                <p><i>We would love to connect with you! Reach out for bookings, questions, or comments.</i></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="contact-wrapper">
+                <!-- Contact Information Column -->
+                <div class="contact-info">
+                    <div class="contact-card">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <h3><i>Our Location</i></h3>
+                        <p><i>456 Grand Avenue</i></p>
+                        <p><i>kigali City, MC 20002</i></p>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <i class="fas fa-phone-alt"></i>
+                        <h3><i>Phone Numbers</i></h3>
+                        <p><i>+250 791608517</i></p>
+                        <p><i>+1 (555) 777-5542</i></p>
+                    </div>
+
+                    <div class="contact-card">
+                        <i class="fas fa-envelope"></i>
+                        <h3><i>Email Addresses</i></h3>
+                        <p><i>hello@plazzahotel.com</i></p>
+                        <p><i>bookings@plazzahotel.com</i></p>
+                    </div>
+
+                    <div class="contact-card">
+                        <i class="fas fa-clock"></i>
+                        <h3><i>Service Hours</i></h3>
+                        <p><i>Monday - Sunday: 9:00 AM - 11:00 AM</i></p>
+                        <p><i>Morning: 9-00 AM | Afternoon: 11-00 PM</i></p>
+                        <p><i>Evening: 9-00 PM</i></p>
+                    </div>
+
+                    <div class="social-section">
+                        <h4><i>Connect With Us</i></h4>
+                        <div class="social-links">
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form Column -->
+                <div class="contact-form-container">
+                    <div class="form-header">
+                        <i class="fas fa-paper-plane"></i>
+                        <h2><i>Drop Us a Line</i></h2>
+                        <p><i>We'll respond within 24 hours</i></p>
+                    </div>
+                    
+                    <form id="contactForm" onsubmit="return handleContactSubmit(event)">
+                        <div class="form-group">
+                            <label><i class="fas fa-user"></i> <i>Full Name</i> <span class="required">*</span></label>
+                            <input type="text" id="contact-name" required placeholder="Your complete name">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-envelope"></i> <i>Email Address</i> <span class="required">*</span></label>
+                            <input type="email" id="contact-email" required placeholder="your@email.com">
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-tag"></i> <i>Inquiry Type</i></label>
+                            <select id="contact-subject">
+                                <option value="Reservation"><i>📅 Booking Request</i></option>
+                                <option value="Feedback"><i>💬 Testimonial</i></option>
+                                <option value="Suggestion"><i>✨ Recommendation</i></option>
+                                <option value="Other"><i>📋 General Inquiry</i></option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label><i class="fas fa-comment"></i> <i>Your Message</i> <span class="required">*</span></label>
+                            <textarea id="contact-message" required placeholder="Share your thoughts or questions..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary submit-btn">
+                            <i class="fas fa-paper-plane"></i> <i>Submit Message</i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Map Section -->
+            <div class="map-section">
+                <div class="map-header">
+                    <i class="fas fa-map"></i>
+                    <h3><i>Find Our Location</i></h3>
+                </div>
+                <div class="map-container">
+                    <iframe 
+                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3024.2219901290355!2d-74.00369368400567!3d40.71312937933085!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c25a316bb2d4c7%3A0x4b2c5c9d6c8b5e2f!2sTimes%20Square!5e0!3m2!1sen!2sus!4v1641234567890!5m2!1sen!2sus" 
+                        width="100%" 
+                        height="400" 
+                        style="border:0; border-radius: 24px;" 
+                        allowfullscreen="" 
+                        loading="lazy">
+                    </iframe>
+                </div>
+                <div class="map-note">
+                    <i class="fas fa-car"></i> <i>Driving from the airport? Take exit 5, we're 10 minutes from downtown.</i>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-hotel"></i> Plazza <span>Hotel</span>
+                    </div>
+                    <p><i>Premium dining and outstanding hospitality in the center of the city.</i></p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Quick Links</i></h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <i>Home</i></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <i>About Us</i></a></li>
+                        <li><a href="menu.html"><i class="fas fa-chevron-right"></i> <i>Menu</i></a></li>
+                        <li><a href="order.html"><i class="fas fa-chevron-right"></i> <i>Order Online</i></a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> <i>Gallery</i></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <i>Contact Us</i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Contact Info</i></h4>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <i>456 Grand Avenue, Metropolitan City</i></li>
+                        <li><i class="fas fa-phone"></i> <i>+250 780898576</i></li>
+                        <li><i class="fas fa-envelope"></i> <i>hello@plazzahotel.com</i></li>
+                        <li><i class="fas fa-clock"></i> <i>Daily: 6:00 AM - 12:00 AM</i></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Opening Hours</i></h4>
+                    <ul class="hours-list">
+                        <li><i class="fas fa-sun"></i> <i>Morning: 7:00 - 11:00</i></li>
+                        <li><i class="fas fa-cloud-sun"></i> <i>Afternoon: 12:00 - 15:00</i></li>
+                        <li><i class="fas fa-moon"></i> <i>Evening: 18:00 - 23:00</i></li>
+                        <li><i class="fas fa-glass-cheers"></i> <i>Bar: 16:00 - 00:00</i></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><i>&copy; 2021 Plazza Hotel. All rights reserved. | Fine Dining & Luxury Stay</i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleContactSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('contact-name').value;
+            const email = document.getElementById('contact-email').value;
+            const subject = document.getElementById('contact-subject').value;
+            const message = document.getElementById('contact-message').value;
+            
+            if (!name || !email || !message) {
+                alert(' Please complete all required fields!');
+                return false;
+            }
+            
+            alert(` Message Delivered!\n\n━━━━━━━━━━━━━━━━━━━━━━\nThank you ${name} for reaching out to us.\n\nTopic: ${subject}\nEmail: ${email}\n\nYour Message: "${message.substring(0, 100)}${message.length > 100 ? '...' : ''}"\n\n━━━━━━━━━━━━━━━━━━━━━━\nWe'll get back to you within 24 hours.\n\nWarm regards,\nPlazza Hotel Team`);
+            
+            document.getElementById('contactForm').reset();
+            return false;
+        }
+    </script>
+
+</body>
+</html>

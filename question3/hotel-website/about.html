@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plazza Hotel | About Us</title>
+    
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    
+    <style>
+        /* Additional inline styles for white, grey, and black color scheme */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #333833 100%) !important;
+            color: #000000 !important;
+        }
+        
+        .page-hero {
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') !important;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .page-hero-overlay {
+            background: rgba(0, 0, 0, 0.5) !important;
+        }
+        
+        .page-hero-text h1,
+        .page-hero-text p {
+            color: #ffffff !important;
+        }
+        
+        .section-subtitle {
+            color: #7a827a !important;
+        }
+        
+        h2 {
+            color: #6f726f !important;
+        }
+        
+        .about-text, p {
+            color: #000000 !important;
+        }
+        
+        .feature-card {
+            background: #ffffff !important;
+            border: 1px solid #475447 !important;
+        }
+        
+        .feature-card h3 {
+            color: #859386 !important;
+        }
+        
+        .feature-card p {
+            color: #000000 !important;
+        }
+        
+        .feature-icon {
+            background: #e8f5e9 !important;
+            color: #565b57 !important;
+        }
+        
+        .btn-primary {
+            background: #bfcbc0 !important;
+            border: none !important;
+        }
+        
+        .btn-primary:hover {
+            background: #1b5e20 !important;
+        }
+        
+        .btn-outline {
+            background: transparent !important;
+            border: 2px solid #626d62 !important;
+            color: #b9cbba !important;
+        }
+        
+        .btn-outline:hover {
+            background: #2e7d32 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer {
+            background: #545754 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer a {
+            color: #ffffff !important;
+        }
+        
+        .footer a:hover {
+            color: #a5d6a7 !important;
+        }
+        
+        .footer-logo {
+            color: #ffffff !important;
+        }
+        
+        .footer-logo span {
+            color: #a5d6a7 !important;
+        }
+        
+        .about-intro, .about-story, .about-philosophy, .chef-section, .why-choose-us {
+            background: #ffffff !important;
+            border-radius: 15px !important;
+            padding: 2rem !important;
+            margin-bottom: 2rem !important;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08) !important;
+        }
+        
+        .mini-stat {
+            background: #e8f5e9 !important;
+            border-radius: 10px !important;
+            padding: 1rem !important;
+        }
+        
+        .mini-stat-number {
+            color: #2e7d32 !important;
+        }
+        
+        .timeline-item {
+            background: #e8f5e9 !important;
+            border-left: 3px solid #2e7d32 !important;
+        }
+        
+        .timeline-year {
+            color: #2e7d32 !important;
+        }
+        
+        .value-item {
+            background: #e8f5e9 !important;
+            color: #1b5e20 !important;
+        }
+        
+        .chef-signature {
+            background: #2e7d32 !important;
+            color: #ffffff !important;
+        }
+        
+        .achievement i {
+            color: #2e7d32 !important;
+        }
+        
+        .about-cta {
+            background: linear-gradient(135deg, #e8f5e9 0%, #c8e6c9 100%) !important;
+            border-radius: 15px !important;
+        }
+        
+        .about-cta h3 {
+            color: #1b5e20 !important;
+        }
+        
+        .about-cta p {
+            color: #000000 !important;
+        }
+        
+        .header {
+            background: #ffffff !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1) !important;
+        }
+        
+        .logo {
+            color: #1b5e20 !important;
+        }
+        
+        .logo span {
+            color: #2e7d32 !important;
+        }
+        
+        .nav-links li a {
+            color: #000000 !important;
+        }
+        
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #2e7d32 !important;
+        }
+        
+        .mobile-menu-btn {
+            color: #1b5e20 !important;
+        }
+        
+        .about-intro-image img,
+        .story-image img,
+        .philosophy-image img,
+        .chef-image img {
+            border-radius: 15px !important;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1) !important;
+        }
+        
+        .stat-card, .testimonial-card {
+            background: #ffffff !important;
+            border: 1px solid #4caf50 !important;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    Plazza <span>Hotel</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                    <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');">
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-content">
+            <div class="page-hero-text">
+                <div class="page-hero-badge">
+                    <i class="fas fa-info-circle"></i> Our Story in plazza hotel
+                </div>
+                <h1>About Plazza Hotel</h1>
+                <p>Detect the endowment of indulgence, hospitality, and culinary excellence</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Introduction Section -->
+            <div class="about-intro">
+                <div class="about-intro-content">
+                    <span class="section-subtitle">Welcome to Plazza Hotel</span>
+                    <h2>A endowment of Excellence Since 2000</h2>
+                    <p class="about-text"> Founded in 2000, Plazza Hotel has been a landmark of hospitality and culinary excellence. What began as a family-owned boutique hotel has grown into one of the city's most beloved destinations for travelers and food enthusiasts alike.</p>
+                    <div class="about-stats-mini">
+                        <div class="mini-stat">
+                            <div class="mini-stat-number">20+</div>
+                            <div class="mini-stat-label">Years of Excellence</div>
+                        </div>
+                        <div class="mini-stat">
+                            <div class="mini-stat-number">50+</div>
+                            <div class="mini-stat-label">Awards Won</div>
+                        </div>
+                        <div class="mini-stat">
+                            <div class="mini-stat-number">100k+</div>
+                            <div class="mini-stat-label">Happy Guests</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-intro-image">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&h=400&q=80" alt="Plazza Hotel Exterior">
+                </div>
+            </div>
+
+            <!-- Our Story Section -->
+            <div class="about-story">
+                <div class="story-image">
+                    <img src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80" alt="Hotel History">
+                </div>
+                <div class="story-content">
+                    <span class="section-subtitle">Our Journey</span>
+                    <h2>Our Story</h2>
+                    <p>The vision behind Plazza Hotel was simple: create a space where guests feel like family while enjoying world-class amenities. Over the past two decades, we've perfected the art of hospitality, earning numerous awards for both our accommodations and our renowned restaurant.</p>
+                    <div class="story-timeline">
+                        <div class="timeline-item">
+                            <div class="timeline-year">2000</div>
+                            <div class="timeline-text">Plazza Hotel Founded</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2014</div>
+                            <div class="timeline-text">Restaurant Expansion</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2013</div>
+                            <div class="timeline-text">Award-Winning Recognition</div>
+                        </div>
+                        <div class="timeline-item">
+                            <div class="timeline-year">2021</div>
+                            <div class="timeline-text">Best Hotel Restaurant Award</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Philosophy Section -->
+            <div class="about-philosophy">
+                <div class="philosophy-content">
+                    <span class="section-subtitle">Our Philosophy in a plazza hotel</span>
+                    <h2>Our Restaurant Philosophy</h2>
+                    <p>At the heart of Plazza Hotel is our restaurant, where we believe that great food brings people together. Our chefs source ingredients from local farmers and artisans, ensuring every dish tells a story of freshness and quality. From sustainable seafood to farm-fresh vegetables, we're committed to responsible dining.</p>
+                    <div class="philosophy-values">
+                        <div class="value-item">
+                            <i class="fas fa-leaf"></i>
+                            <span>Sustainable Sourcing</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-hand-holding-heart"></i>
+                            <span>Farm to Table</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-recycle"></i>
+                            <span>Zero Waste Commitment</span>
+                        </div>
+                        <div class="value-item">
+                            <i class="fas fa-users"></i>
+                            <span>Community Support</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="philosophy-image">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&h=400&q=80" alt="Restaurant Philosophy">
+                </div>
+            </div>
+
+            <!-- Executive Chef Section -->
+            <div class="chef-section">
+                <div class="chef-image">
+                    <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&h=500&q=80" alt="Executive Chef Michael Romano">
+                    <div class="chef-signature">
+                        <i class="fas fa-signature"></i> Chef Michael Romano
+                    </div>
+                </div>
+                <div class="chef-content">
+                    <span class="section-subtitle">Meet Our Leader</span>
+                    <h2>Executive Chef Michael Romano</h2>
+                    <p>Chef Michael Romano brings over 20 years of culinary experience from Michelin-starred kitchens around the world. His passion for combining traditional techniques with innovative flavors has made our menu a culinary journey you won't forget.</p>
+                    <div class="chef-achievements">
+                        <div class="achievement">
+                            <i class="fas fa-star"></i>
+                            <span>Michelin Star Experience</span>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-globe"></i>
+                            <span>Trained in 12 Countries</span>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-trophy"></i>
+                            <span>James Beard Award Nominee</span>
+                        </div>
+                        <div class="achievement">
+                            <i class="fas fa-book"></i>
+                            <span>Published Cookbook Author</span>
+                        </div>
+                    </div>
+                    <a href="menu.html" class="btn btn-primary">
+                        <i class="fas fa-utensils"></i> Explore Chef's Menu
+                    </a>
+                </div>
+            </div>
+
+            <!-- Why Choose Us Section -->
+            <div class="why-choose-us">
+                <div class="section-header">
+                    <span class="section-subtitle">Why Choose Us</span>
+                    <h2>The Plazza Hotel Difference</h2>
+                    <p>Experience hospitality at its superior</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <h3>Award-Winning</h3>
+                        <p>Recognized as "Best Hotel Restaurant" 2020-2021 by Gourmet Magazine</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Fresh Ingredients</h3>
+                        <p>Daily deliveries from local organic farms within 50 miles</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-chef-hat"></i>
+                        </div>
+                        <h3>Expert Chefs</h3>
+                        <p>Internationally trained culinary team with Michelin experience</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-wine-bottle"></i>
+                        </div>
+                        <h3>Premium Selection</h3>
+                        <p>Curated wine list featuring 200+ labels from around the world</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <h3>24/7 Service</h3>
+                        <p>Round-the-clock room service and guest assistance</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-music"></i>
+                        </div>
+                        <h3>Live Entertainment</h3>
+                        <p>Weekly live jazz and acoustic performances</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Call to Action Section -->
+            <div class="about-cta">
+                <div class="cta-content">
+                    <h3>Ready to Experience Plazza Hotel?</h3>
+                    <p>Book your table or reserve a room for an unforgettable experience</p>
+                    <div class="cta-buttons">
+                        <a href="order.html" class="btn btn-primary">
+                            <i class="fas fa-shopping-cart"></i> Order Online
+                        </a>
+                        <a href="contact.html" class="btn btn-outline">
+                            <i class="fas fa-envelope"></i> Contact Us
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-hotel"></i> Plazza <span>Hotel</span>
+                    </div>
+                    <p>Indulgence dining and exceptional hospitality in the heart of the city.</p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                        <li><a href="menu.html"><i class="fas fa-chevron-right"></i> Menu</a></li>
+                        <li><a href="order.html"><i class="fas fa-chevron-right"></i> Order Online</a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> Gallery</a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Indulgence Avenue, Downtown City</li>
+                        <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                        <li><i class="fas fa-envelope"></i> info@plazzahotel.com</li>
+                        <li><i class="fas fa-clock"></i> Daily: 7:00 AM - 11:00 PM</li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Opening Hours</h4>
+                    <ul class="hours-list">
+                        <li><i class="fas fa-sun"></i> Breakfast: 7:00 - 10:00</li>
+                        <li><i class="fas fa-cloud-sun"></i> Lunch: 12:00 - 15:00</li>
+                        <li><i class="fas fa-moon"></i> Dinner: 18:00 - 22:00</li>
+                        <li><i class="fas fa-glass-cheers"></i> Bar: 17:00 - 00:00</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2021 Plazza Hotel. All rights reserved. | <i class="fas fa-utensils"></i> superior Dining & Indulgence Stay</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

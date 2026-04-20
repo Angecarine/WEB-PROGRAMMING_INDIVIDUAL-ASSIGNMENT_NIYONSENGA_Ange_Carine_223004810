@@ -1,0 +1,893 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plazza Hotel | Order Online - Kigali, Rwanda</title>
+    
+    <!-- Font Awesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <script src="js/main.js" defer></script>
+    
+    <style>
+        /* Background color - White and Dark Black theme */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #1a1a1a 100%) !important;
+            color: #000000 !important;
+        }
+        
+        /* Italic text for all content */
+        body, p, h1, h2, h3, h4, a, span, li, .form-section-header h3,
+        .order-category-title h4, .item-name, .info-card h4, .info-card p,
+        .summary-header h3, .delivery-info p, .footer p, .footer h4, .footer a,
+        .footer-logo, .hours-list li, .page-hero-badge, .page-hero-text h1,
+        .page-hero-text p, .form-group label, .checkbox-content span,
+        .summary-total span, .submit-btn, .btn-primary {
+            font-style: italic !important;
+        }
+        
+        /* Header background */
+        .header {
+            background: #000000 !important;
+            color: #ffffff !important;
+        }
+        
+        .logo {
+            color: #ffffff !important;
+        }
+        
+        .logo span {
+            color: #ff6b35 !important;
+        }
+        
+        .nav-links li a {
+            color: #ffffff !important;
+        }
+        
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #ff6b35 !important;
+        }
+        
+        /* Hero Section - Larger */
+        .page-hero {
+            background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') !important;
+            background-size: cover;
+            background-position: center;
+            min-height: 420px !important;
+        }
+        
+        .page-hero-overlay {
+            background: rgba(0, 0, 0, 0.6) !important;
+        }
+        
+        .page-hero-badge {
+            background: #ff6b35 !important;
+            color: #ffffff !important;
+        }
+        
+        .page-hero-text h1 {
+            color: #ffffff !important;
+            font-size: 3rem !important;
+        }
+        
+        .page-hero-text p {
+            color: #f0f0f0 !important;
+            font-size: 1.2rem !important;
+        }
+        
+        /* Order Wrapper - New Structure */
+        .order-wrapper {
+            display: grid !important;
+            grid-template-columns: 2fr 1fr !important;
+            gap: 2rem !important;
+            margin: 2rem 0 !important;
+        }
+        
+        /* Form Sections */
+        .form-section {
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            padding: 1.5rem !important;
+            margin-bottom: 1.5rem !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08) !important;
+        }
+        
+        .form-section-header {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.8rem !important;
+            border-bottom: 2px solid #e0e0e0 !important;
+            padding-bottom: 1rem !important;
+            margin-bottom: 1.5rem !important;
+        }
+        
+        .form-section-header i {
+            color: #ff6b35 !important;
+            font-size: 1.5rem !important;
+        }
+        
+        .form-section-header h3 {
+            color: #000000 !important;
+        }
+        
+        .form-row {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 1rem !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem !important;
+        }
+        
+        .form-group label {
+            color: #333333 !important;
+            display: block !important;
+            margin-bottom: 0.5rem !important;
+        }
+        
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100% !important;
+            border: 2px solid #e0e0e0 !important;
+            border-radius: 12px !important;
+            padding: 12px !important;
+            font-family: inherit !important;
+        }
+        
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: #ff6b35 !important;
+            outline: none !important;
+        }
+        
+        .required {
+            color: #ff6b35 !important;
+        }
+        
+        /* Order Categories - Improved Structure */
+        .order-category {
+            background: #f8f8f8 !important;
+            border-radius: 16px !important;
+            padding: 1.2rem !important;
+            margin-bottom: 1.2rem !important;
+        }
+        
+        .order-category-title {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.8rem !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        .order-category-title i {
+            color: #ff6b35 !important;
+            font-size: 1.3rem !important;
+        }
+        
+        .order-category-title h4 {
+            color: #000000 !important;
+        }
+        
+        .checkbox-group {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 0.8rem !important;
+        }
+        
+        /* Larger Checkbox Cards */
+        .checkbox-card {
+            background: #ffffff !important;
+            border: 2px solid #e0e0e0 !important;
+            border-radius: 14px !important;
+            padding: 1rem !important;
+            display: flex !important;
+            align-items: center !important;
+            gap: 1rem !important;
+            transition: all 0.3s ease !important;
+            cursor: pointer !important;
+        }
+        
+        .checkbox-card:hover {
+            border-color: #ff6b35 !important;
+            background: #fff5f0 !important;
+            transform: translateX(5px) !important;
+        }
+        
+        /* Larger Item Images */
+        .item-image {
+            width: 70px !important;
+            height: 70px !important;
+            border-radius: 12px !important;
+            object-fit: cover !important;
+        }
+        
+        .checkbox-content {
+            flex: 1 !important;
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+        }
+        
+        .item-name {
+            color: #000000 !important;
+            font-weight: 500 !important;
+        }
+        
+        .item-price {
+            color: #ff6b35 !important;
+            font-weight: bold !important;
+        }
+        
+        input[type="checkbox"] {
+            width: 20px !important;
+            height: 20px !important;
+            cursor: pointer !important;
+        }
+        
+        /* Order Summary - Larger */
+        .order-summary-card {
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08) !important;
+            padding: 1.5rem !important;
+            position: sticky !important;
+            top: 100px !important;
+        }
+        
+        .summary-header {
+            display: flex !important;
+            align-items: center !important;
+            gap: 0.8rem !important;
+            border-bottom: 2px solid #e0e0e0 !important;
+            padding-bottom: 1rem !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        .summary-header i {
+            color: #ff6b35 !important;
+            font-size: 1.5rem !important;
+        }
+        
+        .summary-header h3 {
+            color: #000000 !important;
+        }
+        
+        .summary-content {
+            min-height: 150px !important;
+            max-height: 250px !important;
+            overflow-y: auto !important;
+            margin-bottom: 1rem !important;
+        }
+        
+        .summary-content ul {
+            list-style: none !important;
+            padding: 0 !important;
+        }
+        
+        .summary-content li {
+            padding: 0.5rem 0 !important;
+            border-bottom: 1px solid #f0f0f0 !important;
+        }
+        
+        .summary-total {
+            display: flex !important;
+            justify-content: space-between !important;
+            align-items: center !important;
+            border-top: 2px solid #e0e0e0 !important;
+            padding-top: 1rem !important;
+            margin-top: 1rem !important;
+            font-size: 1.3rem !important;
+            font-weight: bold !important;
+            color: #000000 !important;
+        }
+        
+        .summary-total span:last-child {
+            color: #ff6b35 !important;
+        }
+        
+        .delivery-info {
+            background: #f8f8f8 !important;
+            border-radius: 12px !important;
+            padding: 1rem !important;
+            margin: 1rem 0 !important;
+        }
+        
+        .delivery-info p {
+            margin: 0.3rem 0 !important;
+        }
+        
+        /* Submit Button */
+        .btn-primary {
+            background: #ff6b35 !important;
+            border: none !important;
+            width: 100% !important;
+            padding: 14px !important;
+            border-radius: 50px !important;
+            font-weight: bold !important;
+            color: #ffffff !important;
+            transition: all 0.3s ease !important;
+        }
+        
+        .btn-primary:hover {
+            background: #e55a2b !important;
+            transform: translateY(-3px) !important;
+        }
+        
+        /* Sidebar Info Cards */
+        .order-sidebar {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 1.5rem !important;
+        }
+        
+        .info-card {
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            padding: 1.5rem !important;
+            text-align: center !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08) !important;
+            transition: transform 0.3s ease !important;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-5px) !important;
+        }
+        
+        .info-card i {
+            color: #ff6b35 !important;
+            font-size: 2rem !important;
+            margin-bottom: 0.8rem !important;
+        }
+        
+        .info-card h4 {
+            color: #000000 !important;
+            margin-bottom: 0.8rem !important;
+        }
+        
+        .info-card p {
+            color: #4a4a4a !important;
+            margin: 0.3rem 0 !important;
+        }
+        
+        /* Footer */
+        .footer {
+            background: #000000 !important;
+            color: #ffffff !important;
+            margin-top: 3rem !important;
+        }
+        
+        .footer-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 2rem !important;
+            padding: 3rem 0 !important;
+        }
+        
+        .footer a {
+            color: #ffffff !important;
+            text-decoration: none !important;
+        }
+        
+        .footer a:hover {
+            color: #ff6b35 !important;
+        }
+        
+        .footer-logo {
+            color: #ffffff !important;
+            font-size: 1.5rem !important;
+        }
+        
+        .footer-logo span {
+            color: #ff6b35 !important;
+        }
+        
+        .footer-social {
+            display: flex !important;
+            gap: 1rem !important;
+            margin-top: 1rem !important;
+        }
+        
+        .footer-social a {
+            background: #333333 !important;
+            color: #ffffff !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        
+        .footer-social a:hover {
+            background: #ff6b35 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer-bottom {
+            border-top: 1px solid #333333 !important;
+            text-align: center !important;
+            padding-top: 1.5rem !important;
+        }
+        
+        /* Container width increase */
+        .container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 30px !important;
+        }
+        
+        /* Textarea styling */
+        textarea {
+            resize: vertical !important;
+            min-height: 100px !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 992px) {
+            .order-wrapper {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .order-sidebar {
+                flex-direction: row !important;
+                flex-wrap: wrap !important;
+            }
+            
+            .order-sidebar .info-card {
+                flex: 1 !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .order-sidebar {
+                flex-direction: column !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                text-align: center !important;
+            }
+            
+            .checkbox-card {
+                flex-wrap: wrap !important;
+            }
+            
+            .checkbox-content {
+                flex-wrap: wrap !important;
+                gap: 0.5rem !important;
+            }
+            
+            .page-hero-text h1 {
+                font-size: 2rem !important;
+            }
+            
+            .footer-social {
+                justify-content: center !important;
+            }
+        }
+        
+        /* Animation */
+        .form-section, .order-summary-card, .info-card {
+            animation: fadeInUp 0.5s ease forwards !important;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    Plazza <span>Hotel</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html"><i class="fas fa-home"></i> <i>Home</i></a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> <i>About Us</i></a></li>
+                    <li><a href="menu.html"><i class="fas fa-utensils"></i> <i>Menu</i></a></li>
+                    <li><a href="order.html" class="active"><i class="fas fa-shopping-cart"></i> <i>Order</i></a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images"></i> <i>Gallery</i></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> <i>Contact Us</i></a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Page Hero Banner -->
+    <section class="page-hero" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');">
+        <div class="page-hero-overlay"></div>
+        <div class="container page-hero-content">
+            <div class="page-hero-text">
+                <div class="page-hero-badge">
+                    <i class="fas fa-shopping-cart"></i> <i>Order Online</i>
+                </div>
+                <h1><i>Order Online</i></h1>
+                <p><i>Select your favorite dishes and we'll deliver to your table or room</i></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Order Form Content -->
+    <main class="main-content">
+        <div class="container">
+            <div class="order-wrapper">
+                <!-- Order Form -->
+                <div class="order-form-container">
+                    <form id="orderForm" onsubmit="return handleOrderSubmit(event)">
+                        <!-- Customer Information -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-user"></i>
+                                <h3><i>Your Information</i></h3>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="fullname"><i class="fas fa-user"></i> <i>Full Name</i> <span class="required">*</span></label>
+                                    <input type="text" id="fullname" name="fullname" required placeholder="Enter your complete name">
+                                </div>
+                                <div class="form-group">
+                                    <label for="email"><i class="fas fa-envelope"></i> <i>Email Address</i> <span class="required">*</span></label>
+                                    <input type="email" id="email" name="email" required placeholder="your@email.com">
+                                </div>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="phone"><i class="fas fa-phone"></i> <i>Phone Number</i> <span class="required">*</span></label>
+                                    <input type="tel" id="phone" name="phone" required placeholder="+250 7XX XXX XXX">
+                                </div>
+                                <div class="form-group">
+                                    <label for="room"><i class="fas fa-hotel"></i> <i>Room Number (Optional)</i></label>
+                                    <input type="text" id="room" name="room" placeholder="e.g., 405">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Menu Selection -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-utensils"></i>
+                                <h3><i>Choose Your Items</i></h3>
+                            </div>
+                            
+                            <div class="menu-categories-order">
+                                <!-- Fish & Seafood -->
+                                <div class="order-category">
+                                    <div class="order-category-title">
+                                        <i class="fas fa-fish"></i>
+                                        <h4><i>Fish & Seafood</i></h4>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=80&h=80&fit=crop" alt="Grilled Salmon" class="item-image">
+                                            <input type="checkbox" value="Grilled Salmon - $24.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🐟 Grilled Salmon</i></span>
+                                                <span class="item-price">$24.99</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1534067783941-51c9c23ecefd?w=80&h=80&fit=crop" alt="Seared Tuna" class="item-image">
+                                            <input type="checkbox" value="Seared Tuna - $27.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🐟 Seared Tuna</i></span>
+                                                <span class="item-price">$27.99</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1565552645632-d725f8bfc19e?w=80&h=80&fit=crop" alt="Lobster Thermidor" class="item-image">
+                                            <input type="checkbox" value="Lobster Thermidor - $42.00">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🦞 Lobster Thermidor</i></span>
+                                                <span class="item-price">$42.00</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Drinks -->
+                                <div class="order-category">
+                                    <div class="order-category-title">
+                                        <i class="fas fa-wine-glass-alt"></i>
+                                        <h4><i>Beverages & Cocktails</i></h4>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1551735941-5c2d6af1a4c9?w=80&h=80&fit=crop" alt="Signature Mojito" class="item-image">
+                                            <input type="checkbox" value="Signature Mojito - $10.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🍹 Signature Mojito</i></span>
+                                                <span class="item-price">$10.99</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?w=80&h=80&fit=crop" alt="Old Fashioned" class="item-image">
+                                            <input type="checkbox" value="Old Fashioned - $12.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🥃 Old Fashioned</i></span>
+                                                <span class="item-price">$12.99</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=80&h=80&fit=crop" alt="House Red Wine" class="item-image">
+                                            <input type="checkbox" value="House Red Wine - $9.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🍷 House Red Wine</i></span>
+                                                <span class="item-price">$9.99</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Fresh Juices -->
+                                <div class="order-category">
+                                    <div class="order-category-title">
+                                        <i class="fas fa-apple-alt"></i>
+                                        <h4><i>Fresh Juices</i></h4>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=80&h=80&fit=crop" alt="Fresh Juices" class="item-image">
+                                            <input type="checkbox" value="Orange Sunrise - $6.50">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🍊 Orange Sunrise</i></span>
+                                                <span class="item-price">$6.50</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1613478223719-2ab802602423?w=80&h=80&fit=crop" alt="Green Detox" class="item-image">
+                                            <input type="checkbox" value="Green Detox - $7.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🥬 Green Detox</i></span>
+                                                <span class="item-price">$7.99</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1534687941688-651f1aaf5652?w=80&h=80&fit=crop" alt="Tropical Mango" class="item-image">
+                                            <input type="checkbox" value="Tropical Mango - $7.50">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🥭 Tropical Mango</i></span>
+                                                <span class="item-price">$7.50</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1505252585461-04db1eb84625?w=80&h=80&fit=crop" alt="Berry Blast" class="item-image">
+                                            <input type="checkbox" value="Berry Blast - $8.50">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🫐 Berry Blast</i></span>
+                                                <span class="item-price">$8.50</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- Starters -->
+                                <div class="order-category">
+                                    <div class="order-category-title">
+                                        <i class="fas fa-bread-slice"></i>
+                                        <h4><i>Appetizers</i></h4>
+                                    </div>
+                                    <div class="checkbox-group">
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=80&h=80&fit=crop" alt="Bruschetta" class="item-image">
+                                            <input type="checkbox" value="Bruschetta - $8.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🍅 Bruschetta</i></span>
+                                                <span class="item-price">$8.99</span>
+                                            </div>
+                                        </label>
+                                        <label class="checkbox-card">
+                                            <img src="https://images.unsplash.com/photo-1625943553852-781c6dd46f0a?w=80&h=80&fit=crop" alt="Garlic Shrimp" class="item-image">
+                                            <input type="checkbox" value="Garlic Shrimp - $12.99">
+                                            <div class="checkbox-content">
+                                                <span class="item-name"><i>🍤 Garlic Shrimp</i></span>
+                                                <span class="item-price">$12.99</span>
+                                            </div>
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Special Instructions -->
+                        <div class="form-section">
+                            <div class="form-section-header">
+                                <i class="fas fa-pen"></i>
+                                <h3><i>Special Requests</i></h3>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="special" name="special" rows="4" placeholder="Any allergies, special requests, or delivery instructions..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Order Summary -->
+                        <div class="order-summary-card">
+                            <div class="summary-header">
+                                <i class="fas fa-receipt"></i>
+                                <h3><i>Order Summary</i></h3>
+                            </div>
+                            <div id="live-summary" class="summary-content">
+                                <p><i>No items selected yet</i></p>
+                            </div>
+                            <div class="summary-total">
+                                <span><i>Total:</i></span>
+                                <span id="total-amount">$0.00</span>
+                            </div>
+                            <div class="delivery-info">
+                                <p><i class="fas fa-motorcycle"></i> <i>Delivery Time: 30-40 minutes</i></p>
+                                <p><i class="fas fa-gift"></i> <i>Free delivery for hotel guests</i></p>
+                            </div>
+                            <button type="submit" class="btn btn-primary submit-btn">
+                                <i class="fas fa-check-circle"></i> <i>Place Order Now</i>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Sidebar Info -->
+                <div class="order-sidebar">
+                    <div class="info-card">
+                        <i class="fas fa-clock"></i>
+                        <h4><i>Service Hours</i></h4>
+                        <p><i>Daily: 7:00 AM - 12:00 AM</i></p>
+                        <p><i>Last order: 11:30 PM</i></p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-truck"></i>
+                        <h4><i>Delivery Information</i></h4>
+                        <p><i>Free delivery for hotel guests</i></p>
+                        <p><i>Minimum order: $15</i></p>
+                    </div>
+                    <div class="info-card">
+                        <i class="fas fa-credit-card"></i>
+                        <h4><i>Payment Methods</i></h4>
+                        <p><i class="fab fa-cc-visa"></i> <i class="fab fa-cc-mastercard"></i> <i class="fab fa-cc-amex"></i></p>
+                        <p><i>Cash, Card, Room Charge</i></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-hotel"></i> Plazza <span>Hotel</span>
+                    </div>
+                    <p><i>Premium dining and warm hospitality in the heart of Kigali, Rwanda.</i></p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Quick Links</i></h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <i>Home</i></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <i>About Us</i></a></li>
+                        <li><a href="menu.html"><i class="fas fa-chevron-right"></i> <i>Menu</i></a></li>
+                        <li><a href="order.html"><i class="fas fa-chevron-right"></i> <i>Order Online</i></a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> <i>Gallery</i></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <i>Contact Us</i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Contact Info</i></h4>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <i>456 KG Avenue, Kigali, Rwanda</i></li>
+                        <li><i class="fas fa-phone"></i> <i>+250 792 448 519</i></li>
+                        <li><i class="fas fa-envelope"></i> <i>hello@plazzahotel.com</i></li>
+                        <li><i class="fas fa-clock"></i> <i>Daily: 9:00 AM - 12:00 AM</i></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Opening Hours</i></h4>
+                    <ul class="hours-list">
+                        <li><i class="fas fa-sun"></i> <i>Breakfast: 7:00 - 10:00</i></li>
+                        <li><i class="fas fa-cloud-sun"></i> <i>Lunch: 12:00 - 15:00</i></li>
+                        <li><i class="fas fa-moon"></i> <i>Dinner: 18:00 - 22:00</i></li>
+                        <li><i class="fas fa-glass-cheers"></i> <i>Bar: 16:00 - 00:00</i></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><i>&copy; 2025 Plazza Hotel - Kigali, Rwanda. All rights reserved. | Fine Dining & Luxury Stay</i></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Live Summary JavaScript -->
+    <script>
+        // Live order summary update
+        const checkboxes = document.querySelectorAll('#orderForm input[type="checkbox"]');
+        const summaryDiv = document.getElementById('live-summary');
+        const totalSpan = document.getElementById('total-amount');
+
+        function updateSummary() {
+            const selected = Array.from(checkboxes).filter(cb => cb.checked);
+            const summaryHtml = selected.length === 0 ? '<p><i>No items selected yet</i></p>' : 
+                '<ul>' + selected.map(cb => `<li><i>${cb.value}</i></li>`).join('') + '</ul>';
+            
+            summaryDiv.innerHTML = summaryHtml;
+            
+            let total = 0;
+            selected.forEach(item => {
+                const match = item.value.match(/\$([0-9.]+)/);
+                if (match) total += parseFloat(match[1]);
+            });
+            totalSpan.textContent = `$${total.toFixed(2)}`;
+        }
+
+        function handleOrderSubmit(event) {
+            event.preventDefault();
+            
+            const fullname = document.getElementById('fullname').value;
+            const email = document.getElementById('email').value;
+            const phone = document.getElementById('phone').value;
+            const selected = Array.from(checkboxes).filter(cb => cb.checked);
+            
+            if (!fullname || !email || !phone) {
+                alert('❌ Please complete all required fields!');
+                return false;
+            }
+            
+            if (selected.length === 0) {
+                alert('                alert('❌ Please select at least one menu item!');
+                return false;
+            }
+            
+            alert(`✅ Order Placed Successfully!\n\n━━━━━━━━━━━━━━━━━━━━━━\nThank you ${fullname} for ordering from Plazza Hotel.\n\nTotal Amount: ${totalSpan.textContent}\nItems: ${selected.length}\n\n━━━━━━━━━━━━━━━━━━━━━━\nYour order will be delivered within 30-40 minutes.\n\nWarm regards,\nPlazza Hotel Team - Kigali, Rwanda`);
+            
+            document.getElementById('orderForm').reset();
+            updateSummary();
+            return false;
+        }
+
+        checkboxes.forEach(cb => {
+            cb.addEventListener('change', updateSummary);
+        });
+        updateSummary();
+    </script>
+
+</body>
+</html>

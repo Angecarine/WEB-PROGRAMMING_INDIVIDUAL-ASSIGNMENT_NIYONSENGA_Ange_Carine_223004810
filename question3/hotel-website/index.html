@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plazza Hotel | Premium Dining & Stay - Kigali, Rwanda</title>
+    
+    <!-- Font Awesome 6 (Free CDN) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    
+    <!-- JavaScript -->
+    <script src="js/main.js" defer></script>
+    
+    <style>
+        /* Background color - White and Dark Black theme */
+        body {
+            background: linear-gradient(135deg, #ffffff 0%, #1a1a1a 100%) !important;
+            color: #000000 !important;
+        }
+        
+        /* Italic text for all content */
+        body, p, h1, h2, h3, h4, a, span, li, .card-content p, .card-content h3,
+        .welcome-text, .testimonial-text, .footer p, .footer h4, .footer a, 
+        .footer-logo, .hours-list li, .hero-badge, .hero-text h1, .hero-text p,
+        .section-subtitle, .section-header h2, .section-header p, .offer-content h3,
+        .offer-content p, .stat-label, .welcome-feature span, .author-info h4,
+        .author-info p, .newsletter-section h3, .newsletter-section p {
+            font-style: italic !important;
+        }
+        
+        /* Header background */
+        .header {
+            background: #000000 !important;
+            color: #ffffff !important;
+        }
+        
+        .logo {
+            color: #ffffff !important;
+        }
+        
+        .logo span {
+            color: #2d150c !important;
+        }
+        
+        .nav-links li a {
+            color: #ffffff !important;
+        }
+        
+        .nav-links li a:hover,
+        .nav-links li a.active {
+            color: #5b4238 !important;
+        }
+        
+        /* Hero Section - Larger height */
+        .hero-section {
+            background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80') !important;
+            background-size: cover;
+            background-position: center;
+            min-height: 650px !important;
+        }
+        
+        .hero-overlay {
+            background: rgba(0, 0, 0, 0.6) !important;
+        }
+        
+        .hero-badge {
+            background: #582f20 !important;
+            color: #ffffff !important;
+        }
+        
+        .hero-text h1 {
+            color: #ffffff !important;
+            font-size: 3.5rem !important;
+        }
+        
+        .hero-text p {
+            color: #f0f0f0 !important;
+            font-size: 1.2rem !important;
+        }
+        
+        .btn-primary {
+            background: #ff6b35 !important;
+            border: none !important;
+            padding: 14px 32px !important;
+            border-radius: 50px !important;
+        }
+        
+        .btn-primary:hover {
+            background: #925c4b !important;
+        }
+        
+        .btn-secondary {
+            background: transparent !important;
+            border: 2px solid #ffffff !important;
+            color: #ffffff !important;
+            padding: 14px 32px !important;
+            border-radius: 50px !important;
+        }
+        
+        .btn-secondary:hover {
+            background: #ffffff !important;
+            color: #000000 !important;
+        }
+        
+        .hero-stats .stat {
+            background: rgba(0, 0, 0, 0.7) !important;
+            color: #ffffff !important;
+            padding: 1rem 2rem !important;
+            border-radius: 12px !important;
+        }
+        
+        .stat-number {
+            color: #946554 !important;
+            font-size: 2rem !important;
+        }
+        
+        /* Features Section - New Grid Structure */
+        .features {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 2rem !important;
+            margin: 2rem 0 !important;
+        }
+        
+        .section-subtitle {
+            color: #36251e !important;
+        }
+        
+        .section-header h2 {
+            color: #000000 !important;
+        }
+        
+        .section-header p {
+            color: #4a4a4a !important;
+        }
+        
+        /* Larger Cards */
+        .card-content {
+            background: rgba(0, 0, 0, 0.75) !important;
+            color: #ffffff !important;
+            padding: 2rem !important;
+            min-height: 320px !important;
+        }
+        
+        .card-icon {
+            color: #ff6b35 !important;
+            font-size: 2.5rem !important;
+        }
+        
+        .card-content h3 {
+            color: #ffffff !important;
+            font-size: 1.5rem !important;
+        }
+        
+        .card-content p {
+            color: #e0e0e0 !important;
+        }
+        
+        .card-link {
+            color: #9e5b43 !important;
+        }
+        
+        /* Welcome Section - Restructured */
+        .welcome-section {
+            background: #f5f5f5 !important;
+            padding: 3rem 0 !important;
+        }
+        
+        .welcome-wrapper {
+            display: flex !important;
+            gap: 4rem !important;
+            align-items: center !important;
+        }
+        
+        .welcome-content {
+            flex: 1 !important;
+        }
+        
+        .welcome-image {
+            flex: 1 !important;
+        }
+        
+        .welcome-image img {
+            width: 100% !important;
+            height: 450px !important;
+            object-fit: cover !important;
+            border-radius: 20px !important;
+        }
+        
+        .welcome-content h2 {
+            color: #000000 !important;
+        }
+        
+        .welcome-text {
+            color: #333333 !important;
+        }
+        
+        .welcome-features {
+            display: grid !important;
+            grid-template-columns: repeat(2, 1fr) !important;
+            gap: 1rem !important;
+            margin: 1.5rem 0 !important;
+        }
+        
+        .welcome-feature {
+            color: #000000 !important;
+        }
+        
+        .feature-icon {
+            color: #754e3f !important;
+        }
+        
+        /* Offers Section - 3 columns */
+        .offers-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 2rem !important;
+            margin: 2rem 0 !important;
+        }
+        
+        .offers-section {
+            background: #ffffff !important;
+        }
+        
+        .offer-card {
+            background: #ffffff !important;
+            border-radius: 20px !important;
+            overflow: hidden !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1) !important;
+            transition: transform 0.3s ease !important;
+        }
+        
+        .offer-card:hover {
+            transform: translateY(-8px) !important;
+        }
+        
+        .offer-bg-image {
+            height: 250px !important;
+            background-size: cover !important;
+            background-position: center !important;
+        }
+        
+        .offer-tag {
+            background: #442b22 !important;
+            color: #ffffff !important;
+        }
+        
+        .offer-price {
+            color: #683623 !important;
+        }
+        
+        /* Testimonials Section - 3 columns */
+        .testimonials-grid {
+            display: grid !important;
+            grid-template-columns: repeat(3, 1fr) !important;
+            gap: 2rem !important;
+        }
+        
+        .testimonials-section {
+            background: #f0f0f0 !important;
+            padding: 3rem 0 !important;
+        }
+        
+        .testimonial-card {
+            background: #ffffff !important;
+            padding: 1.5rem !important;
+            border-radius: 20px !important;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1) !important;
+            transition: transform 0.3s ease !important;
+        }
+        
+        .testimonial-card:hover {
+            transform: translateY(-5px) !important;
+        }
+        
+        .testimonial-stars i {
+            color: #271711 !important;
+        }
+        
+        .testimonial-text {
+            color: #333333 !important;
+        }
+        
+        .author-info h4 {
+            color: #000000 !important;
+        }
+        
+        /* Newsletter Section */
+        .newsletter-section {
+            background: #000000 !important;
+            color: #ffffff !important;
+            padding: 3rem 0 !important;
+        }
+        
+        .newsletter-section h3 {
+            color: #ffffff !important;
+        }
+        
+        .newsletter-section p {
+            color: #cccccc !important;
+        }
+        
+        .newsletter-form {
+            display: flex !important;
+            gap: 1rem !important;
+            justify-content: center !important;
+            margin-top: 1.5rem !important;
+        }
+        
+        .newsletter-form input {
+            background: #ffffff !important;
+            border: none !important;
+            padding: 14px 20px !important;
+            width: 300px !important;
+            border-radius: 50px !important;
+        }
+        
+        /* Footer Grid - 4 columns */
+        .footer-grid {
+            display: grid !important;
+            grid-template-columns: repeat(4, 1fr) !important;
+            gap: 2rem !important;
+            padding: 3rem 0 !important;
+        }
+        
+        .footer {
+            background: #000000 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer a {
+            color: #ffffff !important;
+        }
+        
+        .footer a:hover {
+            color: #795142 !important;
+        }
+        
+        .footer-logo {
+            color: #ffffff !important;
+        }
+        
+        .footer-logo span {
+            color: #693f30 !important;
+        }
+        
+        .footer-social {
+            display: flex !important;
+            gap: 1rem !important;
+            margin-top: 1rem !important;
+        }
+        
+        .footer-social a {
+            background: #333333 !important;
+            color: #ffffff !important;
+            width: 40px !important;
+            height: 40px !important;
+            border-radius: 50% !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        
+        .footer-social a:hover {
+            background: #aa6951 !important;
+            color: #ffffff !important;
+        }
+        
+        .footer-bottom {
+            border-top-color: #333333 !important;
+            text-align: center !important;
+            padding-top: 1.5rem !important;
+        }
+        
+        /* Container width increase */
+        .container {
+            max-width: 1400px !important;
+            margin: 0 auto !important;
+            padding: 0 30px !important;
+        }
+        
+        /* Responsive adjustments */
+        @media (max-width: 1200px) {
+            .features {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .offers-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 992px) {
+            .welcome-wrapper {
+                flex-direction: column !important;
+                text-align: center !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: repeat(2, 1fr) !important;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .offers-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .testimonials-grid {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .footer-grid {
+                grid-template-columns: 1fr !important;
+                text-align: center !important;
+            }
+            
+            .welcome-features {
+                grid-template-columns: 1fr !important;
+            }
+            
+            .newsletter-form {
+                flex-direction: column !important;
+                align-items: center !important;
+            }
+            
+            .hero-text h1 {
+                font-size: 2rem !important;
+            }
+        }
+        
+        /* Animation for cards */
+        .feature-card, .offer-card, .testimonial-card {
+            animation: fadeInUp 0.5s ease forwards !important;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Section with Navigation -->
+    <header class="header">
+        <div class="container">
+            <div class="nav-wrapper">
+                <div class="logo">
+                    <i class="fas fa-hotel"></i>
+                    Plazza <span>Hotel</span>
+                </div>
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> About Us</a></li>
+                    <li><a href="menu.html"><i class="fas fa-utensils"></i> Menu</a></li>
+                    <li><a href="order.html"><i class="fas fa-shopping-cart"></i> Order</a></li>
+                    <li><a href="gallery.html"><i class="fas fa-images"></i> Gallery</a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a></li>
+                </ul>
+                <div class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section with Background Image -->
+    <section class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1566073771259-6a8506099945?ixlib=rb-4.0.3&auto=format&fit=crop&w=1170&q=80');">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <div class="hero-text">
+                <div class="hero-badge">
+                    <i class="fas fa-star"></i> <i>Since 2005</i>
+                </div>
+                <h1><i>Welcome to Plazza Hotel</i></h1>
+                <p><i>Discover luxury dining and warm hospitality in the heart of Kigali, Rwanda.</i></p>
+                <div class="hero-buttons">
+                    <a href="menu.html" class="btn btn-primary">
+                        <i class="fas fa-utensil-spoon"></i> <i>Explore Our Menu</i> →
+                    </a>
+                    <a href="order.html" class="btn btn-secondary">
+                        <i class="fas fa-shopping-bag"></i> <i>Order Now</i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <div class="stat-number">15+</div>
+                    <div class="stat-label"><i class="fas fa-calendar-alt"></i> <i>Years of Service</i></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">50+</div>
+                    <div class="stat-label"><i class="fas fa-egg"></i> <i>Specialty Dishes</i></div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">10k+</div>
+                    <div class="stat-label"><i class="fas fa-smile"></i> <i>Satisfied Guests</i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section with IMAGE CARDS -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i>Why Choose Us</i></span>
+                <h2><i>Experience Exceptional Dining</i></h2>
+                <p><i>Discover what makes Plazza Hotel the top choice for food enthusiasts in Rwanda</i></p>
+            </div>
+            <div class="features">
+                <!-- Card 1 - Fine Dining -->
+                <div class="card image-card no-overlay">
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=500&h=350&fit=crop');">
+                        <div class="card-content">
+                            <div class="card-icon">
+                                <i class="fas fa-utensils"></i>
+                            </div>
+                            <h3><i>Elegant Dining</i></h3>
+                            <p><i>Savor exquisite flavors prepared by our master chefs using the freshest local ingredients.</i></p>
+                            <a href="menu.html" class="card-link"><i>View Menu</i> <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 - Premium Drinks -->
+                <div class="card image-card no-overlay">
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1551024709-8f23befc6f87?w=500&h=350&fit=crop');">
+                        <div class="card-content">
+                            <div class="card-icon">
+                                <i class="fas fa-wine-glass-alt"></i>
+                            </div>
+                            <h3><i>Signature Cocktails</i></h3>
+                            <p><i>From classic cocktails to premium wines, our bar offers the ideal pairing for every dish.</i></p>
+                            <a href="menu.html#drinks" class="card-link"><i>Explore Drinks</i> <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 - Fresh & Healthy -->
+                <div class="card image-card no-overlay">
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1613478223719-2ab802602423?w=500&h=350&fit=crop');">
+                        <div class="card-content">
+                            <div class="card-icon">
+                                <i class="fas fa-leaf"></i>
+                            </div>
+                            <h3><i>Fresh & Organic</i></h3>
+                            <p><i>Enjoy our selection of freshly squeezed juices and healthy farm-to-table options.</i></p>
+                            <a href="menu.html#juices" class="card-link"><i>Healthy Choices</i> <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 - Expert Chefs -->
+                <div class="card image-card no-overlay">
+                    <div class="card-bg-image" style="background-image: url('https://images.unsplash.com/photo-1577219491135-ce391730fb2c?w=500&h=350&fit=crop');">
+                        <div class="card-content">
+                            <div class="card-icon">
+                                <i class="fas fa-chef-hat"></i>
+                            </div>
+                            <h3><i>Master Chefs</i></h3>
+                            <p><i>Our award-winning culinary team brings global expertise to your dining experience.</i></p>
+                            <a href="about.html" class="card-link"><i>Meet Our Team</i> <i class="fas fa-arrow-right"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Welcome & About Section -->
+    <section class="welcome-section">
+        <div class="container">
+            <div class="welcome-wrapper">
+                <div class="welcome-content">
+                    <span class="section-subtitle"><i>Your Home Away From Home</i></span>
+                    <h2><i>A Culinary Adventure Awaits</i></h2>
+                    <p class="welcome-text"><i>Plazza Hotel combines elegant accommodations with outstanding culinary experiences. Whether you're joining us for a romantic evening, family gathering, or corporate lunch, our passionate team ensures every moment is unforgettable.</i></p>
+                    <div class="welcome-features">
+                        <div class="welcome-feature">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span><i>Private Dining Areas</i></span>
+                        </div>
+                        <div class="welcome-feature">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span><i>Scenic Outdoor Seating</i></span>
+                        </div>
+                        <div class="welcome-feature">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span><i>24/7 Room Delivery</i></span>
+                        </div>
+                        <div class="welcome-feature">
+                            <i class="fas fa-check-circle feature-icon"></i>
+                            <span><i>Live Music Nights</i></span>
+                        </div>
+                    </div>
+                    <a href="about.html" class="btn btn-outline">
+                        <i>Discover Our Story</i> <i class="fas fa-long-arrow-alt-right"></i>
+                    </a>
+                </div>
+                <div class="welcome-image">
+                    <img src="https://images.unsplash.com/photo-1582719508461-905c673771fd?w=800&h=600&fit=crop" alt="Plazza Hotel Interior">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Special Offers Section -->
+    <section class="offers-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i>Special Promotions</i></span>
+                <h2><i>Limited Time Offers</i></h2>
+                <p><i>Enjoy exclusive discounts and special packages</i></p>
+            </div>
+            <div class="offers-grid">
+                <!-- Offer 1 - Weekend Brunch -->
+                <div class="offer-card with-image">
+                    <div class="offer-bg-image" style="background-image: url('https://images.unsplash.com/photo-1533089860892-a7c6f0a88666?w=500&h=350&fit=crop');">
+                        <div class="offer-overlay-light"></div>
+                        <div class="offer-content">
+                            <div class="offer-tag">-20% OFF</div>
+                            <div class="offer-icon">
+                                <i class="fas fa-mug-hot"></i>
+                            </div>
+                            <h3><i>Weekend Brunch</i></h3>
+                            <p><i>Saturdays & Sundays</i></p>
+                            <div class="offer-price">$29<span>/person</span></div>
+                            <a href="order.html" class="btn btn-small"><i>Book Table</i> <i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer 2 - Romantic Dinner -->
+                <div class="offer-card with-image">
+                    <div class="offer-bg-image" style="background-image: url('https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=500&h=350&fit=crop');">
+                        <div class="offer-overlay-light"></div>
+                        <div class="offer-content">
+                            <div class="offer-tag">-15% OFF</div>
+                            <div class="offer-icon">
+                                <i class="fas fa-heart"></i>
+                            </div>
+                            <h3><i>Romantic Dinner</i></h3>
+                            <p><i>Includes complimentary sparkling wine</i></p>
+                            <div class="offer-price">$79<span>/couple</span></div>
+                            <a href="order.html" class="btn btn-small"><i>Book Table</i> <i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Offer 3 - Business Lunch -->
+                <div class="offer-card with-image">
+                    <div class="offer-bg-image" style="background-image: url('https://images.unsplash.com/photo-1528605248644-14f040e30e86?w=500&h=350&fit=crop');">
+                        <div class="offer-overlay-light"></div>
+                        <div class="offer-content">
+                            <div class="offer-tag">-25% OFF</div>
+                            <div class="offer-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3><i>Business Lunch</i></h3>
+                            <p><i>Monday - Friday, 12-3 PM</i></p>
+                            <div class="offer-price">$19<span>/person</span></div>
+                            <a href="order.html" class="btn btn-small"><i>Book Table</i> <i class="fas fa-calendar-check"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-subtitle"><i>Guest Feedback</i></span>
+                <h2><i>What Our Visitors Say</i></h2>
+                <p><i>Loved by thousands of diners from across Rwanda and beyond</i></p>
+            </div>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text"><i>"Absolutely incredible experience! The food was delicious and the service was outstanding. Highly recommend the Grilled Salmon!"</i></p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4><i>Solange Umutoni</i></h4>
+                            <p><i>Food Critic, Kigali</i></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text"><i>"The best hotel restaurant in Kigali! The ambiance, food quality, and staff - everything was perfect."</i></p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4><i>Michael Chen</i></h4>
+                            <p><i>Regular Guest</i></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card">
+                    <div class="testimonial-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text"><i>"The fresh juices and seafood selection are amazing. I will definitely come back with my family!"</i></p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">
+                            <i class="fas fa-user-circle"></i>
+                        </div>
+                        <div class="author-info">
+                            <h4><i>Emma Rodriguez</i></h4>
+                            <p><i>Food Blogger</i></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="newsletter-section">
+        <div class="container">
+            <div class="newsletter-wrapper">
+                <div class="newsletter-content">
+                    <div class="newsletter-icon">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h3><i>Join Our Newsletter</i></h3>
+                    <p><i>Get exclusive deals, new menu announcements, and event invites delivered to your inbox.</i></p>
+                    <form class="newsletter-form" onsubmit="return handleNewsletterSubmit(event)">
+                        <input type="email" placeholder="Enter your email address" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i>Subscribe</i> <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-logo">
+                        <i class="fas fa-hotel"></i> Plazza <span>Hotel</span>
+                    </div>
+                    <p><i>Premium dining and warm hospitality in the heart of Kigali, Rwanda.</i></p>
+                    <div class="footer-social">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Quick Links</i></h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <i>Home</i></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <i>About Us</i></a></li>
+                        <li><a href="menu.html"><i class="fas fa-chevron-right"></i> <i>Menu</i></a></li>
+                        <li><a href="order.html"><i class="fas fa-chevron-right"></i> <i>Order Online</i></a></li>
+                        <li><a href="gallery.html"><i class="fas fa-chevron-right"></i> <i>Gallery</i></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <i>Contact Us</i></a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Contact Info</i></h4>
+                    <ul class="contact-info-list">
+                        <li><i class="fas fa-map-marker-alt"></i> <i>456 KG Avenue, Kigali, Rwanda</i></li>
+                        <li><i class="fas fa-phone"></i> <i>+250 782 268 572</i></li>
+                        <li><i class="fas fa-envelope"></i> <i>hello@plazzahotel.com</i></li>
+                        <li><i class="fas fa-clock"></i> <i>Daily: 9:00 AM - 12:00 AM</i></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4><i>Opening Hours</i></h4>
+                    <ul class="hours-list">
+                        <li><i class="fas fa-sun"></i> <i>Breakfast: 7:00 - 11:00</i></li>
+                        <li><i class="fas fa-cloud-sun"></i> <i>Lunch: 13:00 - 16:00</i></li>
+                        <li><i class="fas fa-moon"></i> <i>Dinner: 18:00 - 23:00</i></li>
+                        <li><i class="fas fa-glass-cheers"></i> <i>Bar: 16:00 - 00:00</i></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p><i>&copy; 2025 Plazza Hotel - Kigali, Rwanda. All rights reserved. | Fine Dining & Luxury Stay</i></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function handleNewsletterSubmit(event) {
+            event.preventDefault();
+            const email = event.target.querySelector('input[type="email"]').value;
+            alert(`Thank you for subscribing!\n\nWe'll send updates to: ${email}\n\nYou'll receive 10% off your first order!\n\nMurakoze! (Thank you!)`);
+            event.target.reset();
+            return false;
+        }
+        
+        // Mobile menu toggle
+        document.querySelector('.mobile-menu-btn')?.addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('show');
+        });
+    </script>
+
+</body>
+</html>
